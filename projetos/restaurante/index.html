@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tempero da Vila | Projeto conceito · Rio Web Studio</title>
+  <meta name="description" content="Projeto conceito do Rio Web Studio: site de um restaurante fictício em Vila Isabel.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F7F0E3">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../comum/conceito.css">
+  <style>
+    :root {
+      --bg: #F7F0E3;
+      --paper: #FFFBF4;
+      --line: #E6D9C3;
+      --terra: #C2552D;
+      --terra-hover: #A84624;
+      --brown: #3B2A20;
+      --muted: #7A6656;
+      --green: #5E7A45;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--brown); font: 400 16px/1.65 "Inter", system-ui, sans-serif; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 700; line-height: 1.12; margin: 0 0 .5em; }
+    p { margin: 0 0 1em; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border-radius: 999px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+    .btn--terra { background: var(--terra); color: #FFF8EE; }
+    .btn--terra:hover { background: var(--terra-hover); }
+    .btn--line { border: 1.5px solid var(--brown); }
+    .btn--line:hover { background: var(--brown); color: var(--bg); }
+
+    /* Topo */
+    .topo { position: sticky; top: 0; z-index: 50; background: rgba(247, 240, 227, .93); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .topo__inner { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+    .marca { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.4rem; color: var(--terra); }
+    .topo nav { display: flex; gap: 24px; font-size: .92rem; color: var(--muted); }
+    .topo nav a:hover { color: var(--brown); }
+    .topo .btn { padding: 10px 18px; font-size: .88rem; }
+
+    /* Hero */
+    .hero { padding: 80px 0 88px; }
+    .hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .hero__tag { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; color: var(--green); margin-bottom: 18px; }
+    .hero__tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .hero h1 { font-size: clamp(2.5rem, 6.5vw, 4.2rem); }
+    .hero h1 em { color: var(--terra); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 30em; margin-bottom: 30px; }
+    .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .prato {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 400px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #F0B04A 0 14%, transparent 14.5%),
+        radial-gradient(circle at 38% 40%, #5E7A45 0 9%, transparent 9.5%),
+        radial-gradient(circle at 63% 60%, #8B3A1E 0 12%, transparent 12.5%),
+        radial-gradient(circle at 40% 66%, #F4E6C8 0 13%, transparent 13.5%),
+        radial-gradient(circle at 64% 36%, #E07A4C 0 10%, transparent 10.5%),
+        radial-gradient(circle, #FFFBF4 0 58%, #EADBC0 58% 62%, #FFFBF4 62% 70%, transparent 70.5%);
+      position: relative;
+    }
+    .prato::after { content: "Prato do dia"; position: absolute; bottom: 6%; right: 0; background: var(--terra); color: #FFF8EE; font-weight: 600; font-size: .85rem; padding: 8px 14px; border-radius: 999px; transform: rotate(-6deg); }
+
+    section { padding: 88px 0; }
+    .titulo { text-align: center; margin-bottom: 44px; }
+    .titulo small { display: block; color: var(--terra); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; margin-bottom: 8px; }
+    .titulo h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+
+    /* Semana */
+    .semana-sec { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .semana { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .dia { border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; background: var(--bg); }
+    .dia strong { display: block; color: var(--terra); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+    .dia span { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+    .semana__nota { text-align: center; color: var(--muted); margin: 24px 0 0; }
+
+    /* Cardápio */
+    .filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 36px; }
+    .filtro { font: inherit; font-weight: 600; font-size: .92rem; padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--brown); cursor: pointer; transition: all .2s; }
+    .filtro:hover { border-color: var(--brown); }
+    .filtro[aria-pressed="true"] { background: var(--brown); border-color: var(--brown); color: var(--bg); }
+    .cardapio { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 48px; max-width: 900px; margin: 0 auto; }
+    .item { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+    .item[hidden] { display: none; }
+    .item h3 { font-size: 1.12rem; margin: 0 0 2px; }
+    .item p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .item__preco { font-weight: 600; color: var(--terra); white-space: nowrap; }
+
+    /* Pedido */
+    .pedido { background: var(--terra); color: #FFF8EE; border-radius: 28px; padding: 56px 32px; text-align: center; }
+    .pedido h2 { font-size: clamp(2rem, 5vw, 3rem); }
+    .pedido p { opacity: .9; font-size: 1.08rem; margin-bottom: 28px; }
+    .pedido .btn { background: #FFF8EE; color: var(--terra); }
+    .pedido .btn:hover { background: var(--brown); color: #FFF8EE; }
+
+    /* Local */
+    .local { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+    .card h3 { font-size: 1.4rem; }
+    .card p { color: var(--muted); }
+    .horarios li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .horarios li:last-child { border: 0; }
+    .mapa { margin-top: 18px; height: 160px; border-radius: 14px; display: grid; place-items: center; color: var(--terra);
+      background: linear-gradient(90deg, transparent 47%, #EADBC0 47% 53%, transparent 53%), linear-gradient(0deg, transparent 42%, #EADBC0 42% 49%, transparent 49%), linear-gradient(35deg, transparent 66%, #E3D1B1 66% 70%, transparent 70%), #F2E7D3; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 40px; text-align: center; color: var(--muted); font-size: .88rem; }
+
+    @media (max-width: 900px) {
+      .semana { grid-template-columns: repeat(2, 1fr); }
+      .semana .dia:last-child { grid-column: span 2; }
+    }
+    @media (max-width: 760px) {
+      .topo nav { display: none; }
+      .hero { padding: 48px 0 64px; }
+      .hero__grid { grid-template-columns: 1fr; gap: 40px; }
+      .prato { max-width: 280px; }
+      .hero__acoes .btn { flex: 1 1 100%; }
+      section { padding: 68px 0; }
+      .cardapio, .local { grid-template-columns: 1fr; }
+      .card { padding: 24px; }
+      .pedido { padding: 44px 22px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body data-projeto="Tempero da Vila" data-negocio="do restaurante">
+
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="#" class="marca">Tempero da Vila</a>
+      <nav aria-label="Menu">
+        <a href="#semana">Prato do dia</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#local">Onde estamos</a>
+      </nav>
+      <a href="#" class="btn btn--terra js-demo-cta">Pedir</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="hero__tag">Aberto hoje · Vila Isabel</span>
+          <h1>Comida caseira com <em>gosto de domingo.</em></h1>
+          <p>Feijão feito na hora, prato do dia diferente a cada dia da semana e sobremesa da casa. Pra comer aqui ou pedir em casa.</p>
+          <div class="hero__acoes">
+            <a href="#" class="btn btn--terra js-demo-cta">Pedir pelo WhatsApp</a>
+            <a href="#cardapio" class="btn btn--line">Ver cardápio</a>
+          </div>
+        </div>
+        <div class="prato" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="semana-sec" id="semana">
+      <div class="container">
+        <div class="titulo">
+          <small>Toda semana</small>
+          <h2>Prato do dia</h2>
+        </div>
+        <div class="semana">
+          <div class="dia"><strong>Segunda</strong><span>Bife acebolado com fritas</span></div>
+          <div class="dia"><strong>Terça</strong><span>Frango assado com farofa</span></div>
+          <div class="dia"><strong>Quarta</strong><span>Feijoada completa</span></div>
+          <div class="dia"><strong>Quinta</strong><span>Strogonoff de carne</span></div>
+          <div class="dia"><strong>Sexta</strong><span>Peixe frito com pirão</span></div>
+        </div>
+        <p class="semana__nota">Todo prato do dia acompanha arroz, feijão e salada. <strong>R$ 32</strong></p>
+      </div>
+    </section>
+
+    <section id="cardapio">
+      <div class="container">
+        <div class="titulo">
+          <small>Feito aqui</small>
+          <h2>Cardápio</h2>
+        </div>
+
+        <div class="filtros" role="group" aria-label="Filtrar cardápio">
+          <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Tudo</button>
+          <button class="filtro" type="button" data-filtro="pratos" aria-pressed="false">Pratos</button>
+          <button class="filtro" type="button" data-filtro="porcoes" aria-pressed="false">Porções</button>
+          <button class="filtro" type="button" data-filtro="sobremesas" aria-pressed="false">Sobremesas</button>
+          <button class="filtro" type="button" data-filtro="bebidas" aria-pressed="false">Bebidas</button>
+        </div>
+
+        <ul class="cardapio">
+          <li class="item" data-cat="pratos"><div><h3>Picanha na chapa</h3><p>Arroz, feijão, farofa e vinagrete</p></div><span class="item__preco">R$ 54</span></li>
+          <li class="item" data-cat="pratos"><div><h3>Filé de frango grelhado</h3><p>Arroz, legumes e purê</p></div><span class="item__preco">R$ 36</span></li>
+          <li class="item" data-cat="pratos"><div><h3>Moqueca de peixe</h3><p>Serve 2 pessoas, com arroz e pirão</p></div><span class="item__preco">R$ 89</span></li>
+          <li class="item" data-cat="porcoes"><div><h3>Bolinho de bacalhau</h3><p>10 unidades</p></div><span class="item__preco">R$ 42</span></li>
+          <li class="item" data-cat="porcoes"><div><h3>Aipim frito</h3><p>Com manteiga de garrafa</p></div><span class="item__preco">R$ 26</span></li>
+          <li class="item" data-cat="sobremesas"><div><h3>Pudim de leite</h3><p>A receita da vó</p></div><span class="item__preco">R$ 14</span></li>
+          <li class="item" data-cat="sobremesas"><div><h3>Mousse de maracujá</h3><p>Feito todo dia</p></div><span class="item__preco">R$ 12</span></li>
+          <li class="item" data-cat="bebidas"><div><h3>Suco natural</h3><p>Laranja, limão, maracujá ou abacaxi</p></div><span class="item__preco">R$ 10</span></li>
+          <li class="item" data-cat="bebidas"><div><h3>Refrigerante lata</h3><p>350 ml</p></div><span class="item__preco">R$ 7</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="pedido">
+          <h2>Bateu a fome?</h2>
+          <p>Entregamos em Vila Isabel, Grajaú e Tijuca. Pede pelo WhatsApp que sai quentinho.</p>
+          <a href="#" class="btn js-demo-cta">Fazer pedido pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="local">
+      <div class="container local">
+        <div class="card">
+          <h3>Horários</h3>
+          <ul class="horarios">
+            <li><span>Segunda a sexta</span><span>11h às 16h</span></li>
+            <li><span>Sábado</span><span>11h às 17h</span></li>
+            <li><span>Domingo</span><span>11h às 16h</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Onde estamos</h3>
+          <p>Rua Exemplo, 789, Vila Isabel, Rio de Janeiro<br>(endereço fictício)</p>
+          <div class="mapa" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Tempero da Vila · restaurante fictício · projeto conceito do Rio Web Studio</div>
+  </footer>
+
+  <script src="../comum/conceito.js"></script>
+  <script>
+    // Filtro do cardápio
+    const filtros = document.querySelectorAll(".filtro");
+    const itens = document.querySelectorAll(".item");
+    filtros.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.filtro;
+        filtros.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        itens.forEach((item) => { item.hidden = cat !== "todos" && item.dataset.cat !== cat; });
+      });
+    });
+  </script>
+</body>
+</html>
