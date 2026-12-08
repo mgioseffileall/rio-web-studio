@@ -44,31 +44,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && nav.classList.contains("is-open")) fecharMenu();
 });
 
-// ---------- Animações ao rolar ----------
-const reveals = document.querySelectorAll(".reveal");
-
-// Pequeno atraso em sequência para itens lado a lado
-document.querySelectorAll(".services, .projects, .steps, .checklist").forEach((grupo) => {
-  grupo.querySelectorAll(".reveal").forEach((el, i) => el.style.setProperty("--delay", `${i * 0.08}s`));
-});
-
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-  );
-  reveals.forEach((el) => observer.observe(el));
-} else {
-  reveals.forEach((el) => el.classList.add("is-visible"));
-}
-
 // ---------- Destaca no menu a seção atual ----------
 const links = document.querySelectorAll(".nav__link");
 const secoes = [...links].map((l) => document.querySelector(l.getAttribute("href")));

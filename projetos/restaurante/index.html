@@ -51,6 +51,8 @@
     .hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
     .hero__tag { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; color: var(--green); margin-bottom: 18px; }
     .hero__tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .hero__tag.is-fechado { color: #7A6A5C; }
+    .hero__tag.is-fechado::before { background: #B8A894; }
     .hero h1 { font-size: clamp(2.5rem, 6.5vw, 4.2rem); }
     .hero h1 em { color: var(--terra); font-style: italic; }
     .hero p { color: var(--muted); font-size: 1.12rem; max-width: 30em; margin-bottom: 30px; }
@@ -152,7 +154,7 @@
     <section class="hero">
       <div class="container hero__grid">
         <div>
-          <span class="hero__tag">Aberto hoje · Vila Isabel</span>
+          <span class="hero__tag" id="status-aberto">Todo dia a partir das 11h · Vila Isabel</span>
           <h1>Comida caseira com <em>gosto de domingo.</em></h1>
           <p>Feijão feito na hora, prato do dia diferente a cada dia da semana e sobremesa da casa. Pra comer aqui ou pedir em casa.</p>
           <div class="hero__acoes">
@@ -247,6 +249,27 @@
 
   <script src="../comum/conceito.js"></script>
   <script>
+    // "Aberto agora" calculado pelo horário do Rio, para nunca mentir para o cliente
+    (function () {
+      const tag = document.getElementById("status-aberto");
+      const fecha = [16, 16, 16, 16, 16, 16, 17]; // domingo a sábado
+      const abre = 11;
+      const agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+      const h = agora.getHours() + agora.getMinutes() / 60;
+      const dia = agora.getDay();
+      let texto;
+      if (h >= abre && h < fecha[dia]) {
+        texto = `Aberto agora até as ${fecha[dia]}h`;
+      } else if (h < abre) {
+        texto = `Abre hoje às ${abre}h`;
+        tag.classList.add("is-fechado");
+      } else {
+        texto = `Fechado agora · abre amanhã às ${abre}h`;
+        tag.classList.add("is-fechado");
+      }
+      tag.textContent = `${texto} · Vila Isabel`;
+    })();
+
     // Filtro do cardápio
     const filtros = document.querySelectorAll(".filtro");
     const itens = document.querySelectorAll(".item");

@@ -11,11 +11,17 @@
   <meta property="og:description" content="Seu cliente procura no Google antes de entrar pela sua porta. O que ele encontra?">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <!-- Depois de publicar, troque pelo endereço completo, ex.: https://SEU-USUARIO.github.io/SITE/assets/og-image.jpg -->
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rio Web Studio: sites para pequenos negócios do Rio">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -26,7 +32,10 @@
   <!-- ========== TOPO ========== -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#inicio" class="logo" aria-label="Rio Web Studio, voltar ao início">Rio <span>Web</span> Studio</a>
+      <a href="#inicio" class="logo" aria-label="Rio Web Studio, voltar ao início">
+        <span class="logo__name">Rio <span>Web</span> Studio</span>
+        <span class="logo__tag">Seu comércio no digital</span>
+      </a>
 
       <nav class="nav" id="nav" aria-label="Menu principal">
         <ul class="nav__list">
@@ -36,7 +45,7 @@
           <li><a href="#sobre" class="nav__link">Sobre</a></li>
           <li><a href="#contato" class="nav__link">Contato</a></li>
         </ul>
-        <a href="#contato" class="btn btn--primary nav__cta">Pedir orçamento</a>
+        <a href="https://wa.me/5521969911201" class="btn btn--primary nav__cta js-whatsapp" target="_blank" rel="noopener">Chamar no WhatsApp</a>
       </nav>
 
       <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
@@ -51,66 +60,41 @@
     <section class="hero" id="inicio">
       <div class="container hero__grid">
         <div class="hero__text">
-          <p class="eyebrow reveal">Seu comércio no digital</p>
-          <h1 class="hero__title reveal">
+          <h1 class="hero__title">
             Seu cliente procura no Google antes de entrar pela sua porta.
             <span class="accent">O que ele encontra?</span>
           </h1>
-          <p class="hero__lead reveal">
+          <p class="hero__lead">
             Faço sites rápidos e bonitos para barbearias, restaurantes, academias e outros negócios de bairro.
             Pensados para o celular e para levar o cliente direto ao seu WhatsApp.
           </p>
-          <div class="hero__actions reveal">
+          <div class="hero__actions">
             <a class="btn btn--primary btn--lg js-whatsapp" href="https://wa.me/5521969911201" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
               Chamar no WhatsApp
             </a>
             <a class="btn btn--ghost btn--lg" href="#projetos">Ver projetos</a>
           </div>
-          <p class="hero__note reveal">Orçamento grátis e sem compromisso.</p>
+          <p class="hero__note">Orçamento grátis e sem compromisso.</p>
         </div>
 
-        <!-- Celular ilustrativo -->
-        <div class="hero__visual reveal" aria-hidden="true">
-          <div class="phone">
-            <div class="phone__notch"></div>
-            <div class="phone__screen">
-              <div class="mini-site">
-                <div class="mini-site__bar"><span></span><span></span><span></span></div>
-                <div class="mini-site__hero">
-                  <span class="mini-site__tag">Barbearia</span>
-                  <span class="mini-site__line mini-site__line--lg"></span>
-                  <span class="mini-site__line"></span>
-                  <span class="mini-site__btn">Agendar horário</span>
-                </div>
-                <div class="mini-site__cards">
-                  <span></span><span></span><span></span><span></span>
-                </div>
-                <div class="mini-site__map">
-                  <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="float-card float-card--1">
-            <strong>+ clientes</strong>
-            <span>chegando pelo WhatsApp</span>
-          </div>
-          <div class="float-card float-card--2">
-            <strong>Aparece no Google</strong>
-            <span>e no mapa do bairro</span>
-          </div>
-        </div>
+        <!-- Celular com um projeto de verdade -->
+        <a class="hero__visual" href="projetos/barbearia/">
+          <span class="phone">
+            <span class="phone__screen">
+              <img src="assets/demo-barbearia.jpg" width="487" height="1000"
+                   alt="Página inicial do Navalha Carioca no celular: título “Corte e barba no capricho” e botão para agendar pelo WhatsApp">
+            </span>
+          </span>
+          <span class="hero__caption">Navalha Carioca · projeto conceito <span aria-hidden="true">→</span></span>
+        </a>
       </div>
 
       <!-- Faixa de segmentos -->
-      <div class="segments" aria-label="Segmentos atendidos">
-        <div class="segments__track">
+      <div class="segments">
+        <div class="container">
+          <p class="segments__label">Faço sites para</p>
           <ul class="segments__list">
-            <li>Barbearias</li><li>Restaurantes</li><li>Academias</li><li>Personal trainers</li>
-            <li>Lojas</li><li>Escolinhas de esporte</li><li>Eventos</li><li>Salões de beleza</li>
-          </ul>
-          <ul class="segments__list" aria-hidden="true">
             <li>Barbearias</li><li>Restaurantes</li><li>Academias</li><li>Personal trainers</li>
             <li>Lojas</li><li>Escolinhas de esporte</li><li>Eventos</li><li>Salões de beleza</li>
           </ul>
@@ -121,57 +105,44 @@
     <!-- ========== SERVIÇOS ========== -->
     <section class="section" id="servicos">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Serviços</p>
+        <div class="section__head">
           <h2 class="section__title">O que eu faço pelo seu negócio</h2>
           <p class="section__lead">Nada de pacote complicado. Você me diz o que precisa e eu monto o que faz sentido pra você.</p>
         </div>
 
         <div class="services">
-          <article class="card service reveal">
-            <div class="service__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>
-            </div>
+          <article class="service">
             <h3>Site de uma página</h3>
             <p>Tudo o que o cliente precisa numa página só: o que você faz, onde fica, horário e como falar com você. Bom para começar.</p>
           </article>
 
-          <article class="card service reveal">
-            <div class="service__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
-            </div>
+          <article class="service">
             <h3>Site completo</h3>
             <p>Para quem tem mais a mostrar: várias seções, galeria de fotos, cardápio, lista de serviços ou planos.</p>
           </article>
 
-          <article class="card service reveal">
-            <div class="service__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
-            </div>
+          <article class="service">
             <h3>WhatsApp, Instagram e Maps</h3>
             <p>Botões que levam o cliente direto para a conversa, para o seu perfil e para o caminho até a sua porta.</p>
           </article>
 
-          <article class="card service reveal">
-            <div class="service__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            </div>
+          <article class="service">
             <h3>Perfil no Google</h3>
-            <p>Crio ou arrumo seu perfil no Google Meu Negócio, para você aparecer no mapa quando alguém procura no bairro.</p>
+            <p>Crio ou arrumo o seu Perfil da Empresa no Google, para você aparecer no mapa quando alguém procura no bairro.</p>
           </article>
 
-          <article class="card service reveal">
-            <div class="service__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-            </div>
+          <article class="service">
             <h3>Manutenção mensal</h3>
             <p>Mudou o cardápio, o horário ou tem promoção nova? Você me manda no WhatsApp e eu atualizo fotos, cardápio, horários e promoções.</p>
           </article>
 
-          <article class="card service service--cta reveal">
+          <article class="service service--cta">
             <h3>Não sabe do que precisa?</h3>
             <p>Me conta como funciona o seu negócio que eu te digo o que vale a pena ter no site.</p>
-            <a class="btn btn--primary js-whatsapp" href="https://wa.me/5521969911201" target="_blank" rel="noopener">Conversar agora</a>
+            <a class="btn btn--primary js-whatsapp" href="https://wa.me/5521969911201" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+              Chamar no WhatsApp
+            </a>
           </article>
         </div>
       </div>
@@ -180,8 +151,7 @@
     <!-- ========== PROJETOS ========== -->
     <section class="section section--alt" id="projetos">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Projetos</p>
+        <div class="section__head">
           <h2 class="section__title">Veja como o seu site pode ficar</h2>
           <p class="section__lead">
             Estes são <strong>projetos conceito</strong>: negócios fictícios que eu criei para mostrar o estilo do meu trabalho.
@@ -190,7 +160,7 @@
         </div>
 
         <div class="projects">
-          <a class="project reveal" href="projetos/barbearia/">
+          <a class="project" href="projetos/barbearia/">
             <div class="project__preview project__preview--barber" aria-hidden="true">
               <span class="project__preview-title">Navalha Carioca</span>
               <span class="project__preview-sub">Corte e barba no capricho</span>
@@ -205,7 +175,7 @@
             </div>
           </a>
 
-          <a class="project reveal" href="projetos/academia/">
+          <a class="project" href="projetos/academia/">
             <div class="project__preview project__preview--gym" aria-hidden="true">
               <span class="project__preview-title">PULSO FIT</span>
               <span class="project__preview-sub">Treino de verdade, perto de casa</span>
@@ -220,7 +190,7 @@
             </div>
           </a>
 
-          <a class="project reveal" href="projetos/restaurante/">
+          <a class="project" href="projetos/restaurante/">
             <div class="project__preview project__preview--food" aria-hidden="true">
               <span class="project__preview-title">Tempero da Vila</span>
               <span class="project__preview-sub">Comida caseira com gosto de domingo</span>
@@ -241,42 +211,41 @@
     <!-- ========== COMO FUNCIONA ========== -->
     <section class="section" id="como-funciona">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Como funciona</p>
+        <div class="section__head">
           <h2 class="section__title">Do primeiro “oi” ao site no ar</h2>
           <p class="section__lead">Você cuida do seu negócio. Eu cuido da parte chata.</p>
         </div>
 
         <ol class="steps">
-          <li class="step reveal">
+          <li class="step">
             <span class="step__num">1</span>
             <div>
               <h3>A gente conversa</h3>
               <p>Você me chama no WhatsApp e conta sobre o seu negócio: o que vende, quem é o seu cliente e o que precisa no site.</p>
             </div>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step__num">2</span>
             <div>
               <h3>Proposta clara</h3>
               <p>Eu te mando o que vai ter no site, o valor e o prazo. Tudo por escrito, sem surpresa no final.</p>
             </div>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step__num">3</span>
             <div>
               <h3>Mão na massa</h3>
               <p>Monto o site com os seus textos, fotos e cores. Se estiver faltando alguma coisa, te ajudo a juntar.</p>
             </div>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step__num">4</span>
             <div>
               <h3>Ajustes</h3>
               <p>Você vê o site antes de ele ir para o ar e pede as mudanças que quiser.</p>
             </div>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step__num">5</span>
             <div>
               <h3>Site no ar</h3>
@@ -290,27 +259,25 @@
     <!-- ========== SOBRE ========== -->
     <section class="section section--alt" id="sobre">
       <div class="container about">
-        <div class="about__photo reveal">
-          <div class="about__placeholder" aria-hidden="true">M</div>
-        </div>
-
         <div class="about__text">
-          <p class="eyebrow reveal">Sobre mim</p>
-          <h2 class="section__title reveal">Prazer, eu sou Miguel</h2>
-          <p class="reveal">
+          <div class="about__head">
+            <span class="avatar" aria-hidden="true">M</span>
+            <h2 class="section__title">Prazer, eu sou Miguel</h2>
+          </div>
+          <p>
             Sou da Zona Oeste do Rio e programo em Python. Agora estou levando isso para os negócios aqui da região:
             sites simples, rápidos e que funcionam bem no celular.
           </p>
-          <p class="reveal">
+          <p>
             Estou começando, e isso tem uma vantagem para você: cuido de cada projeto pessoalmente, do primeiro
             contato até o site no ar. Você fala direto comigo, sem atendente e sem intermediário.
           </p>
-          <ul class="checklist reveal">
+          <ul class="checklist">
             <li>Atendimento direto pelo WhatsApp</li>
             <li>Sites leves, feitos do zero para o seu negócio</li>
             <li>Da Zona Oeste, atendendo todo o Rio</li>
           </ul>
-          <a class="link-instagram reveal" href="https://instagram.com/m_gioseffi" target="_blank" rel="noopener">
+          <a class="link-instagram" href="https://instagram.com/m_gioseffi" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#icon-instagram"/></svg>
             @m_gioseffi
           </a>
@@ -321,8 +288,7 @@
     <!-- ========== CONTATO ========== -->
     <section class="section" id="contato">
       <div class="container contact">
-        <div class="contact__intro reveal">
-          <p class="eyebrow">Contato</p>
+        <div class="contact__intro">
           <h2 class="section__title">Vamos colocar o seu negócio na internet?</h2>
           <p class="section__lead">Me conta rapidinho sobre o seu negócio. O orçamento é grátis e sem compromisso.</p>
 
@@ -338,7 +304,7 @@
           </div>
         </div>
 
-        <form class="form card reveal" id="form-contato" novalidate>
+        <form class="form card" id="form-contato" novalidate>
           <div class="form__field">
             <label for="nome">Seu nome</label>
             <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ana Souza" required>
@@ -380,7 +346,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div>
-        <a href="#inicio" class="logo">Rio <span>Web</span> Studio</a>
+        <a href="#inicio" class="logo"><span class="logo__name">Rio <span>Web</span> Studio</span></a>
         <p class="footer__tagline">Seu comércio no digital.</p>
       </div>
       <nav aria-label="Links do rodapé">
@@ -388,6 +354,7 @@
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#sobre">Sobre</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>

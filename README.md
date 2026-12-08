@@ -42,4 +42,6 @@ Para usar um domínio próprio (como `riowebstudio.com.br`), configure-o em **Se
 
 - **WhatsApp**: o número fica em `js/main.js` (constante `WHATSAPP`) e em `projetos/comum/conceito.js`. Os links do HTML também têm o número, para funcionarem mesmo sem JavaScript.
 - **Textos**: estão todos no `index.html`, separados por comentários (`INÍCIO`, `SERVIÇOS`, `PROJETOS`...).
-- **Cor de destaque**: troque `--accent` no começo do `css/style.css`.
+- **Cor de destaque**: troque `--accent` no começo do `css/style.css`. O laranja é só para o que se clica (botões e links).
+- **Imagem do celular no topo**: `assets/demo-barbearia.jpg`, um print da demo da barbearia.
+- **Prévia do link no WhatsApp/Instagram**: `assets/og-image.jpg` (1200×630). Depois de publicar, troque no `index.html` o `og:image` pelo endereço completo (ex.: `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/assets/og-image.jpg`). O WhatsApp não mostra a imagem com endereço relativo.
