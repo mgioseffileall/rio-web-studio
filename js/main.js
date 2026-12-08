@@ -90,7 +90,15 @@ form.addEventListener("submit", (e) => {
   if (mensagem) texto += `\n\n${mensagem}`;
   texto += "\n\nVim pelo site do Rio Web Studio e quero um orçamento.";
 
-  window.open(linkWhatsApp(texto), "_blank", "noopener");
+  // Abre o WhatsApp numa aba nova. Se o navegador bloquear (acontece no
+  // navegador de dentro do Instagram), abre na própria página.
+  const link = linkWhatsApp(texto);
+  const aba = window.open(link, "_blank");
+  if (aba) {
+    aba.opener = null;
+  } else {
+    window.location.href = link;
+  }
 });
 
 // ---------- Ano no rodapé ----------

@@ -409,8 +409,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     #F7F0E3;
   color: #3B2A20;
 }
-.project__preview--food .project__preview-title { font-family: Georgia, "Times New Roman", serif; color: #C2552D; }
-.project__preview--food .project__preview-btn { background: #C2552D; color: #FFF8EE; }
+.project__preview--food .project__preview-title { font-family: Georgia, "Times New Roman", serif; color: #A8441F; }
+.project__preview--food .project__preview-btn { background: #A8441F; color: #FFF8EE; }
 
 .project__body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
 .project__body h3 { font-size: 1.35rem; margin: 14px 0 2px; }
