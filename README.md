@@ -44,4 +44,4 @@ Para usar um domínio próprio (como `riowebstudio.com.br`), configure-o em **Se
 - **Textos**: estão todos no `index.html`, separados por comentários (`INÍCIO`, `SERVIÇOS`, `PROJETOS`...).
 - **Cor de destaque**: troque `--accent` no começo do `css/style.css`. O laranja é só para o que se clica (botões e links).
 - **Imagem do celular no topo**: `assets/demo-barbearia.jpg`, um print da demo da barbearia.
-- **Prévia do link no WhatsApp/Instagram**: `assets/og-image.jpg` (1200×630). Depois de publicar, troque no `index.html` o `og:image` pelo endereço completo (ex.: `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/assets/og-image.jpg`). O WhatsApp não mostra a imagem com endereço relativo.
+- **Prévia do link no WhatsApp/Instagram**: `og-image.png` (1200×630), na raiz do site. O `index.html` aponta para `https://riowebstudio.com.br/og-image.png`, então ela só aparece quando o site estiver publicado nesse domínio.
