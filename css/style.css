@@ -393,12 +393,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .project__preview--barber .project__preview-btn { background: #C9A24B; color: #111; }
 
 .project__preview--gym {
+  /* faixa inclinada "\": fica mais à direita embaixo, onde está o texto */
   background:
-    linear-gradient(115deg, transparent 55%, rgba(182, 255, 46, .9) 55% 62%, transparent 62%),
+    linear-gradient(65deg, transparent 70%, rgba(182, 255, 46, .9) 70% 77%, transparent 77%),
     #0E0F12;
   color: #F2F2F2;
 }
 .project__preview--gym .project__preview-title { font-stretch: 75%; font-weight: 800; letter-spacing: .02em; font-size: 2rem; }
+.project__preview--gym > * { max-width: 62%; }
 .project__preview--gym .project__preview-btn { background: #B6FF2E; color: #0E0F12; }
 
 .project__preview--food {
