@@ -69,13 +69,10 @@
     .titulo h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
 
     /* Serviços */
-    .servicos { max-width: 720px; margin: 0 auto; display: grid; gap: 6px; }
-    .servico { display: flex; align-items: baseline; gap: 12px; padding: 18px 0; border-bottom: 1px dashed var(--line); }
-    .servico__nome { font-family: "Playfair Display", serif; font-size: 1.2rem; }
-    .servico__desc { display: block; font-family: "Inter", sans-serif; font-size: .88rem; color: var(--muted); }
-    .servico__pontos { flex: 1; border-bottom: 1px dotted #444; transform: translateY(-6px); min-width: 20px; }
-    .servico__preco { color: var(--gold); font-weight: 600; white-space: nowrap; }
-    .servicos__nota { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 28px; }
+    .servicos { max-width: 600px; text-align: center; }
+    .servicos .titulo { margin-bottom: 20px; }
+    .servicos p { color: var(--muted); margin-bottom: 28px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     /* Diferenciais */
     .difs { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -113,9 +110,6 @@
       section { padding: 72px 0; }
       .difs__grid, .info { grid-template-columns: 1fr; }
       .info__card { padding: 24px; }
-      .servico { flex-wrap: wrap; }
-      .servico__pontos { display: none; }
-      .servico__preco { margin-left: auto; }
     }
   </style>
 </head>
@@ -129,7 +123,7 @@
         <a href="#horarios">Horários</a>
         <a href="#local">Onde estamos</a>
       </nav>
-      <a href="#" class="btn btn--gold js-demo-cta">Agendar</a>
+      <a href="https://www.trinks.com/brabus-barber-shop" class="btn btn--gold" target="_blank" rel="noopener">Agendar<span class="sr-only"> (abre o Trinks em nova aba)</span></a>
     </div>
   </header>
 
@@ -140,27 +134,20 @@
         <h1>Brabus <em>Barber Shop</em></h1>
         <p>Barbearia no Pontal Oceânico, no Recreio dos Bandeirantes. Escolha o serviço e o horário pelo Trinks e chegue na hora marcada.</p>
         <div class="hero__acoes">
-          <a href="#" class="btn btn--gold js-demo-cta">Agendar pelo WhatsApp</a>
-          <a href="#servicos" class="btn btn--line">Ver serviços e preços</a>
+          <a href="https://www.trinks.com/brabus-barber-shop" class="btn btn--gold" target="_blank" rel="noopener">Agendar no Trinks<span class="sr-only"> (abre em nova aba)</span></a>
+          <a href="#horarios" class="btn btn--line">Ver horários</a>
         </div>
       </div>
     </section>
 
     <section id="servicos">
-      <div class="container">
+      <div class="container servicos">
         <div class="titulo">
-          <small>Tabela</small>
-          <h2>Serviços e preços</h2>
+          <small>Serviços</small>
+          <h2>Serviços e valores</h2>
         </div>
-        <ul class="servicos">
-          <li class="servico"><span class="servico__nome">Corte<span class="servico__desc">Máquina, tesoura ou os dois</span></span><span class="servico__pontos"></span><span class="servico__preco">R$ 45</span></li>
-          <li class="servico"><span class="servico__nome">Barba<span class="servico__desc">Toalha quente e navalha</span></span><span class="servico__pontos"></span><span class="servico__preco">R$ 35</span></li>
-          <li class="servico"><span class="servico__nome">Corte + barba<span class="servico__desc">O combo mais pedido</span></span><span class="servico__pontos"></span><span class="servico__preco">R$ 70</span></li>
-          <li class="servico"><span class="servico__nome">Pigmentação<span class="servico__desc">Barba ou cabelo</span></span><span class="servico__pontos"></span><span class="servico__preco">R$ 40</span></li>
-          <li class="servico"><span class="servico__nome">Sobrancelha<span class="servico__desc">Na navalha</span></span><span class="servico__pontos"></span><span class="servico__preco">R$ 15</span></li>
-          <li class="servico"><span class="servico__nome">Corte infantil<span class="servico__desc">Até 10 anos</span></span><span class="servico__pontos"></span><span class="servico__preco">R$ 40</span></li>
-        </ul>
-        <p class="servicos__nota">Aceitamos Pix e cartão.</p>
+        <p>Os serviços e os valores atualizados ficam no Trinks, junto com a agenda. Lá você escolhe o que quer fazer e já marca o horário.</p>
+        <a href="https://www.trinks.com/brabus-barber-shop" class="btn btn--line" target="_blank" rel="noopener">Ver serviços no Trinks<span class="sr-only"> (abre em nova aba)</span></a>
       </div>
     </section>
 
@@ -210,9 +197,9 @@
 
     <section class="chamada">
       <div class="container">
-        <h2>Bora dar um tapa no visual?</h2>
-        <p>Escolhe o horário e manda mensagem. A gente confirma rapidinho.</p>
-        <a href="#" class="btn btn--gold js-demo-cta">Agendar pelo WhatsApp</a>
+        <h2>Bora marcar o seu horário?</h2>
+        <p>Escolha o serviço e o horário no Trinks.</p>
+        <a href="https://www.trinks.com/brabus-barber-shop" class="btn btn--gold" target="_blank" rel="noopener">Agendar no Trinks<span class="sr-only"> (abre em nova aba)</span></a>
       </div>
     </section>
   </main>
