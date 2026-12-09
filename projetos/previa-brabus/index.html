@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Navalha Carioca | Projeto conceito · Rio Web Studio</title>
-  <meta name="description" content="Projeto conceito do Rio Web Studio: site de uma barbearia fictícia em Botafogo.">
+  <title>Brabus Barber Shop | Prévia · Rio Web Studio</title>
+  <meta name="description" content="Prévia do site da Brabus Barber Shop, no Pontal Oceânico, Recreio dos Bandeirantes. Feita pelo Rio Web Studio.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#111111">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -89,7 +89,9 @@
     .info { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .info__card { border: 1px solid var(--line); padding: 32px; border-radius: 6px; }
     .info__card h3 { font-size: 1.5rem; color: var(--gold); }
-    .horarios li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .horarios li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .horarios li span:last-child { white-space: nowrap; }
+    .endereco { font-style: normal; color: var(--muted); margin-bottom: 1em; }
     .horarios li:last-child { border: 0; }
     .horarios .fechado { color: var(--muted); }
     .mapa { margin-top: 20px; height: 170px; border-radius: 4px; display: grid; place-items: center; color: var(--gold);
@@ -117,11 +119,11 @@
     }
   </style>
 </head>
-<body data-projeto="Navalha Carioca" data-negocio="da barbearia">
+<body data-projeto="Brabus Barber Shop" data-negocio="da barbearia">
 
   <header class="topo">
     <div class="container topo__inner">
-      <a href="#" class="marca">Navalha Carioca</a>
+      <a href="#" class="marca">Brabus Barber Shop</a>
       <nav aria-label="Menu">
         <a href="#servicos">Serviços</a>
         <a href="#horarios">Horários</a>
@@ -134,9 +136,9 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="hero__selo">Barbearia · Botafogo</span>
-        <h1>Corte e barba <em>no capricho.</em></h1>
-        <p>Corte, barba e aquele papo bom. Sem fila e sem pressa: você marca o horário pelo WhatsApp e chega na hora certa.</p>
+        <span class="hero__selo">Barbearia · Recreio dos Bandeirantes</span>
+        <h1>Brabus <em>Barber Shop</em></h1>
+        <p>Barbearia no Pontal Oceânico, no Recreio dos Bandeirantes. Escolha o serviço e o horário pelo Trinks e chegue na hora marcada.</p>
         <div class="hero__acoes">
           <a href="#" class="btn btn--gold js-demo-cta">Agendar pelo WhatsApp</a>
           <a href="#servicos" class="btn btn--line">Ver serviços e preços</a>
@@ -187,14 +189,18 @@
         <div class="info__card">
           <h3>Horários</h3>
           <ul class="horarios">
-            <li><span>Terça a sexta</span><span>9h às 20h</span></li>
-            <li><span>Sábado</span><span>8h às 18h</span></li>
-            <li><span>Domingo e segunda</span><span class="fechado">Fechado</span></li>
+            <li><span>Segunda</span><span>10h às 19h</span></li>
+            <li><span>Terça</span><span>10h às 21h</span></li>
+            <li><span>Quarta</span><span>10h às 20h</span></li>
+            <li><span>Quinta</span><span>10h às 21h</span></li>
+            <li><span>Sexta</span><span>9h às 21h</span></li>
+            <li><span>Sábado</span><span>9h às 20h</span></li>
+            <li><span>Domingo</span><span class="fechado">Fechado</span></li>
           </ul>
         </div>
         <div class="info__card" id="local">
           <h3>Onde estamos</h3>
-          <p>Rua Exemplo, 123, Botafogo, Rio de Janeiro<br>(endereço fictício)</p>
+          <address class="endereco">Rua Nilton Santos, 1850<br>Bloco 1, Loja E<br>Pontal Oceânico, Recreio dos Bandeirantes<br>Rio de Janeiro</address>
           <div class="mapa" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
           </div>
@@ -213,7 +219,7 @@
 
   <footer>
     <div class="container">
-      <span class="marca">Navalha Carioca</span>
+      <span class="marca">Brabus Barber Shop</span>
       Barbearia fictícia · projeto conceito do Rio Web Studio
     </div>
   </footer>
