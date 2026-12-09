@@ -91,8 +91,6 @@
     .endereco { font-style: normal; color: var(--muted); margin-bottom: 1em; }
     .horarios li:last-child { border: 0; }
     .horarios .fechado { color: var(--muted); }
-    .mapa { margin-top: 20px; height: 170px; border-radius: 4px; display: grid; place-items: center; color: var(--gold);
-      background: linear-gradient(90deg, transparent 47%, #262626 47% 53%, transparent 53%), linear-gradient(0deg, transparent 40%, #262626 40% 48%, transparent 48%), linear-gradient(30deg, transparent 70%, #222 70% 74%, transparent 74%), #1c1c1c; }
     .info__card p { color: var(--muted); }
 
     /* Chamada final */
@@ -188,9 +186,7 @@
         <div class="info__card" id="local">
           <h3>Onde estamos</h3>
           <address class="endereco">Rua Nilton Santos, 1850<br>Bloco 1, Loja E<br>Pontal Oceânico, Recreio dos Bandeirantes<br>Rio de Janeiro</address>
-          <div class="mapa" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-          </div>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Nilton+Santos%2C+1850%2C+Pontal+Oce%C3%A2nico%2C+Recreio+dos+Bandeirantes%2C+Rio+de+Janeiro" class="btn btn--line" target="_blank" rel="noopener">Abrir no Google Maps<span class="sr-only"> (abre em nova aba)</span></a>
         </div>
       </div>
     </section>
