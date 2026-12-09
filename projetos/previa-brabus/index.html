@@ -11,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../comum/conceito.css">
   <style>
     :root {
       --bg: #111111;
@@ -37,8 +36,15 @@
     .btn--line { border: 1px solid var(--gold); color: var(--gold); }
     .btn--line:hover { background: var(--gold); color: #111; }
 
+    /* Faixa da prévia + topo, presos juntos no alto da tela */
+    .fixo { position: sticky; top: 0; z-index: 50; }
+    .previa-faixa { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding: 8px 16px; background: #0A0A0A; color: var(--cream); border-bottom: 1px solid var(--line); font-size: .8rem; line-height: 1.45; text-align: center; }
+    .previa-faixa a { color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .previa-faixa a:hover { color: var(--gold-hover); }
+    [id] { scroll-margin-top: 150px; }
+
     /* Topo */
-    .topo { position: sticky; top: 0; z-index: 50; background: rgba(17, 17, 17, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .topo { background: rgba(17, 17, 17, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
     .topo__inner { display: flex; justify-content: space-between; align-items: center; height: 68px; }
     .marca { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.4rem; color: var(--gold); }
     .topo nav { display: flex; gap: 24px; font-size: .92rem; color: var(--muted); }
@@ -111,7 +117,13 @@
     }
   </style>
 </head>
-<body data-projeto="Brabus Barber Shop" data-negocio="da barbearia">
+<body>
+
+  <div class="fixo">
+  <div class="previa-faixa" role="note">
+    <span>Prévia feita pelo Rio Web Studio para a Brabus Barber Shop. Ainda não é o site oficial.</span>
+    <a href="https://wa.me/5521969911201?text=Ol%C3%A1%21%20Vi%20a%20pr%C3%A9via%20do%20site%20da%20Brabus%20Barber%20Shop%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim<span class="sr-only"> (abre o WhatsApp do Rio Web Studio)</span></a>
+  </div>
 
   <header class="topo">
     <div class="container topo__inner">
@@ -124,6 +136,7 @@
       <a href="https://www.trinks.com/brabus-barber-shop" class="btn btn--gold" target="_blank" rel="noopener">Agendar<span class="sr-only"> (abre o Trinks em nova aba)</span></a>
     </div>
   </header>
+  </div>
 
   <main>
     <section class="hero">
@@ -203,10 +216,8 @@
   <footer>
     <div class="container">
       <span class="marca">Brabus Barber Shop</span>
-      Barbearia fictícia · projeto conceito do Rio Web Studio
+      Prévia criada pelo Rio Web Studio · <a href="https://riowebstudio.com.br" target="_blank" rel="noopener">riowebstudio.com.br</a>
     </div>
   </footer>
-
-  <script src="../comum/conceito.js"></script>
 </body>
 </html>
