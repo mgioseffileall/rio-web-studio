@@ -57,12 +57,9 @@
       display: flex;
       align-items: center;
       padding: 80px 0;
-      background:
-        radial-gradient(ellipse at 80% 20%, rgba(201, 162, 75, .22), transparent 55%),
-        repeating-linear-gradient(135deg, #131313 0 22px, #161616 22px 44px);
+      background: repeating-linear-gradient(135deg, #131313 0 22px, #161616 22px 44px);
       border-bottom: 1px solid var(--line);
     }
-    .hero__selo { display: inline-block; font-size: .78rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 6px 0; margin-bottom: 24px; }
     .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); max-width: 12ch; }
     .hero h1 em { color: var(--gold); }
     .hero p { color: var(--muted); font-size: 1.12rem; max-width: 30em; margin-bottom: 32px; }
@@ -71,7 +68,6 @@
     /* Seções */
     section { padding: 96px 0; }
     .titulo { text-align: center; margin-bottom: 48px; }
-    .titulo small { display: block; font-size: .78rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
     .titulo h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
 
     /* Serviços */
@@ -100,12 +96,14 @@
     .info__card p { color: var(--muted); }
 
     /* Chamada final */
-    .chamada { text-align: center; background: radial-gradient(ellipse at center, rgba(201, 162, 75, .15), transparent 70%); }
+    .chamada { text-align: center; background: var(--surface); border-top: 1px solid var(--line); }
     .chamada h2 { font-size: clamp(2rem, 5vw, 3rem); }
     .chamada p { color: var(--muted); margin-bottom: 28px; }
 
     footer { border-top: 1px solid var(--line); padding: 32px 0 40px; text-align: center; color: var(--muted); font-size: .88rem; }
     footer .marca { display: block; margin-bottom: 6px; }
+    footer a:not(.marca) { text-decoration: underline; text-underline-offset: 3px; }
+    footer a:not(.marca):hover { color: var(--cream); }
 
     @media (max-width: 760px) {
       .topo nav { display: none; }
@@ -141,7 +139,6 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="hero__selo">Barbearia · Recreio dos Bandeirantes</span>
         <h1>Brabus <em>Barber Shop</em></h1>
         <p>Barbearia no Pontal Oceânico, no Recreio dos Bandeirantes. Escolha o serviço e o horário pelo Trinks e chegue na hora marcada.</p>
         <div class="hero__acoes">
@@ -154,7 +151,6 @@
     <section id="servicos">
       <div class="container servicos">
         <div class="titulo">
-          <small>Serviços</small>
           <h2>Serviços e valores</h2>
         </div>
         <p>Os serviços e os valores atualizados ficam no Trinks, junto com a agenda. Lá você escolhe o que quer fazer e já marca o horário.</p>
