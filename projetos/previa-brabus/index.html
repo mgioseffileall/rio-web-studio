@@ -6,6 +6,9 @@
   <title>Brabus Barber Shop | Prévia · Rio Web Studio</title>
   <meta name="description" content="Prévia do site da Brabus Barber Shop, no Pontal Oceânico, Recreio dos Bandeirantes. Feita pelo Rio Web Studio.">
   <meta name="robots" content="noindex">
+  <meta property="og:title" content="Brabus Barber Shop · Prévia do site">
+  <meta property="og:description" content="Prévia feita pelo Rio Web Studio. Agenda pelo Trinks, no Pontal Oceânico, Recreio.">
+  <meta property="og:type" content="website">
   <meta name="theme-color" content="#111111">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,6 +109,10 @@
     footer a:not(.marca):hover { color: var(--cream); }
 
     @media (max-width: 760px) {
+      /* No celular a faixa rola com a página; só o menu fica preso no topo */
+      .fixo { display: contents; }
+      .topo { position: sticky; top: 0; z-index: 50; }
+      [id] { scroll-margin-top: 80px; }
       .topo nav { display: none; }
       .hero { min-height: auto; padding: 64px 0 72px; }
       .hero__acoes .btn { flex: 1 1 100%; }
