@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brabus Barber Shop | Prévia · Rio Web Studio</title>
+  <meta name="description" content="Prévia do site da Brabus Barber Shop, no Pontal Oceânico, Recreio dos Bandeirantes. Feita pelo Rio Web Studio.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Brabus Barber Shop · Prévia do site">
+  <meta property="og:description" content="Prévia feita pelo Rio Web Studio. Agenda pelo Trinks, no Pontal Oceânico, Recreio.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111111;
+      --surface: #1A1A1A;
+      --line: #2A2A2A;
+      --gold: #C9A24B;
+      --gold-hover: #D9B566;
+      --cream: #EDE6D6;
+      --muted: #A39C8E;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--cream); font: 400 16px/1.65 "Inter", system-ui, sans-serif; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0 0 .5em; }
+    p { margin: 0 0 1em; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 4px; font-weight: 600; letter-spacing: .02em; transition: background .25s, color .25s, border-color .25s; }
+    .btn--gold { background: var(--gold); color: #111; }
+    .btn--gold:hover { background: var(--gold-hover); }
+    .btn--line { border: 1px solid var(--gold); color: var(--gold); }
+    .btn--line:hover { background: var(--gold); color: #111; }
+
+    /* Faixa da prévia + topo, presos juntos no alto da tela */
+    .fixo { position: sticky; top: 0; z-index: 50; }
+    .previa-faixa { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding: 8px 16px; background: #0A0A0A; color: var(--cream); border-bottom: 1px solid var(--line); font-size: .8rem; line-height: 1.45; text-align: center; }
+    .previa-faixa a { color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .previa-faixa a:hover { color: var(--gold-hover); }
+    [id] { scroll-margin-top: 150px; }
+
+    /* Topo */
+    .topo { background: rgba(17, 17, 17, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .topo__inner { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+    .marca { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.4rem; color: var(--gold); }
+    .topo nav { display: flex; gap: 24px; font-size: .92rem; color: var(--muted); }
+    .topo nav a:hover { color: var(--cream); }
+    .topo .btn { padding: 10px 18px; font-size: .88rem; }
+
+    /* Hero */
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+      background: repeating-linear-gradient(135deg, #131313 0 22px, #161616 22px 44px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); max-width: 12ch; }
+    .hero h1 em { color: var(--gold); }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 30em; margin-bottom: 32px; }
+    .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Seções */
+    section { padding: 96px 0; }
+    .titulo { text-align: center; margin-bottom: 48px; }
+    .titulo h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+
+    /* Serviços */
+    .servicos { max-width: 600px; text-align: center; }
+    .servicos .titulo { margin-bottom: 20px; }
+    .servicos p { color: var(--muted); margin-bottom: 28px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    /* Diferenciais */
+    .difs { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .difs__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+    .difs__icone { width: 56px; height: 56px; margin: 0 auto 16px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); }
+    .difs__icone svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .difs h3 { font-size: 1.25rem; }
+    .difs p { color: var(--muted); margin: 0; }
+
+    /* Horário e local */
+    .info { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .info__card { border: 1px solid var(--line); padding: 32px; border-radius: 6px; }
+    .info__card h3 { font-size: 1.5rem; color: var(--gold); }
+    .horarios li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .horarios li span:last-child { white-space: nowrap; }
+    .endereco { font-style: normal; color: var(--muted); margin-bottom: 1em; }
+    .horarios li:last-child { border: 0; }
+    .horarios .fechado { color: var(--muted); }
+    .info__card p { color: var(--muted); }
+
+    /* Chamada final */
+    .chamada { text-align: center; background: var(--surface); border-top: 1px solid var(--line); }
+    .chamada h2 { font-size: clamp(2rem, 5vw, 3rem); }
+    .chamada p { color: var(--muted); margin-bottom: 28px; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 40px; text-align: center; color: var(--muted); font-size: .88rem; }
+    footer .marca { display: block; margin-bottom: 6px; }
+    footer a:not(.marca) { text-decoration: underline; text-underline-offset: 3px; }
+    footer a:not(.marca):hover { color: var(--cream); }
+
+    @media (max-width: 760px) {
+      /* No celular a faixa rola com a página; só o menu fica preso no topo */
+      .fixo { display: contents; }
+      .topo { position: sticky; top: 0; z-index: 50; }
+      [id] { scroll-margin-top: 80px; }
+      .topo nav { display: none; }
+      .hero { min-height: auto; padding: 64px 0 72px; }
+      .hero__acoes .btn { flex: 1 1 100%; }
+      section { padding: 72px 0; }
+      .difs__grid, .info { grid-template-columns: 1fr; }
+      .info__card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fixo">
+  <div class="previa-faixa" role="note">
+    <span>Prévia feita pelo Rio Web Studio para a Brabus Barber Shop. Ainda não é o site oficial.</span>
+    <a href="https://wa.me/5521969911201?text=Ol%C3%A1%21%20Vi%20a%20pr%C3%A9via%20do%20site%20da%20Brabus%20Barber%20Shop%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quero um site assim<span class="sr-only"> (abre o WhatsApp do Rio Web Studio)</span></a>
+  </div>
+
+  <header class="topo">
+    <div class="container topo__inner">
+      <a href="#" class="marca">Brabus Barber Shop</a>
+      <nav aria-label="Menu">
+        <a href="#servicos">Serviços</a>
+        <a href="#horarios">Horários</a>
+        <a href="#local">Onde estamos</a>
+      </nav>
+      <a href="https://www.trinks.com/brabus-barber-shop" class="btn btn--gold" target="_blank" rel="noopener">Agendar<span class="sr-only"> (abre o Trinks em nova aba)</span></a>
+    </div>
+  </header>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Brabus <em>Barber Shop</em></h1>
+        <p>Barbearia no Pontal Oceânico, no Recreio dos Bandeirantes. Escolha o serviço e o horário pelo Trinks e chegue na hora marcada.</p>
+        <div class="hero__acoes">
+          <a href="https://www.trinks.com/brabus-barber-shop" class="btn btn--gold" target="_blank" rel="noopener">Agendar no Trinks<span class="sr-only"> (abre em nova aba)</span></a>
+          <a href="#horarios" class="btn btn--line">Ver horários</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container servicos">
+        <div class="titulo">
+          <h2>Serviços e valores</h2>
+        </div>
+        <p>Os serviços e os valores atualizados ficam no Trinks, junto com a agenda. Lá você escolhe o que quer fazer e já marca o horário.</p>
+        <a href="https://www.trinks.com/brabus-barber-shop" class="btn btn--line" target="_blank" rel="noopener">Ver serviços no Trinks<span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+    </section>
+
+    <section class="difs">
+      <div class="container difs__grid">
+        <div>
+          <div class="difs__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div>
+          <h3>Agenda online</h3>
+          <p>Você marca o horário pelo Trinks, direto do celular.</p>
+        </div>
+        <div>
+          <div class="difs__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.75 7-13a7 7 0 0 0-14 0c0 5.25 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <h3>No Pontal Oceânico</h3>
+          <p>Rua Nilton Santos, 1850, no Recreio dos Bandeirantes.</p>
+        </div>
+        <div>
+          <div class="difs__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Aberta até 21h</h3>
+          <p>Terça, quinta e sexta, dá para ir depois do trabalho.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="horarios">
+      <div class="container info">
+        <div class="info__card">
+          <h3>Horários</h3>
+          <ul class="horarios">
+            <li><span>Segunda</span><span>10h às 19h</span></li>
+            <li><span>Terça</span><span>10h às 21h</span></li>
+            <li><span>Quarta</span><span>10h às 20h</span></li>
+            <li><span>Quinta</span><span>10h às 21h</span></li>
+            <li><span>Sexta</span><span>9h às 21h</span></li>
+            <li><span>Sábado</span><span>9h às 20h</span></li>
+            <li><span>Domingo</span><span class="fechado">Fechado</span></li>
+          </ul>
+        </div>
+        <div class="info__card" id="local">
+          <h3>Onde estamos</h3>
+          <address class="endereco">Rua Nilton Santos, 1850<br>Bloco 1, Loja E<br>Pontal Oceânico, Recreio dos Bandeirantes<br>Rio de Janeiro</address>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Nilton+Santos%2C+1850+-+Recreio+dos+Bandeirantes%2C+Rio+de+Janeiro+-+RJ" class="btn btn--line" target="_blank" rel="noopener">Abrir no Google Maps<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chamada">
+      <div class="container">
+        <h2>Bora marcar o seu horário?</h2>
+        <p>Escolha o serviço e o horário no Trinks.</p>
+        <a href="https://www.trinks.com/brabus-barber-shop" class="btn btn--gold" target="_blank" rel="noopener">Agendar no Trinks<span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="marca">Brabus Barber Shop</span>
+      Prévia criada pelo Rio Web Studio · <a href="https://riowebstudio.com.br" target="_blank" rel="noopener">riowebstudio.com.br</a>
+    </div>
+  </footer>
+</body>
+</html>
