@@ -10,11 +10,12 @@ index.html                 página principal (uma página só)
 css/style.css              estilos
 js/main.js                 menu do celular, animações, formulário → WhatsApp
 assets/favicon.svg         ícone da aba
-projetos/
+modelos/
   comum/                   faixa "projeto conceito" usada pelas 3 demos
   barbearia/index.html     Navalha Carioca (conceito)
   academia/index.html      Pulso Fit (conceito)
   restaurante/index.html   Tempero da Vila (conceito)
+  previa-brabus/index.html prévia para a Brabus Barber Shop (noindex, fora do portfólio)
 ```
 
 ## Ver no seu computador
@@ -40,7 +41,7 @@ Para usar um domínio próprio (como `riowebstudio.com.br`), configure-o em **Se
 
 ## Onde mudar as coisas
 
-- **WhatsApp**: o número fica em `js/main.js` (constante `WHATSAPP`) e em `projetos/comum/conceito.js`. Os links do HTML também têm o número, para funcionarem mesmo sem JavaScript.
+- **WhatsApp**: o número fica em `js/main.js` (constante `WHATSAPP`) e em `modelos/comum/conceito.js`. Os links do HTML também têm o número, para funcionarem mesmo sem JavaScript.
 - **Textos**: estão todos no `index.html`, separados por comentários (`INÍCIO`, `SERVIÇOS`, `PROJETOS`...).
 - **Cor de destaque**: troque `--accent` no começo do `css/style.css`. O laranja é só para o que se clica (botões e links).
 - **Imagem do celular no topo**: `assets/demo-barbearia.jpg`, um print da demo da barbearia.
